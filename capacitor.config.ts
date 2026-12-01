@@ -17,7 +17,9 @@ const config: CapacitorConfig = {
   appId: 'cl.taller41.gespro',
   appName: 'GestProyectos',
   // Exigido por el CLI aunque con server.url no se use para la navegación.
-  webDir: 'www',
+  // Apunta a dist/ porque es lo que genera el build; la carpeta www/ de la
+  // version anterior ya no existe.
+  webDir: 'dist',
   server: {
     url: 'https://gespro-xi.vercel.app',
     // Solo https: la sesión viaja en la cabecera Authorization y en texto

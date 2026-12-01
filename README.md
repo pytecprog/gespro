@@ -52,6 +52,7 @@ La sección 5 de la especificación fija límites que se miden, no se estiman:
 | JS inicial (gzip) | ≤ 150 KB | 88,2 KB |
 | CSS inicial (gzip) | ≤ 20 KB | 5,0 KB |
 | Llamadas API antes de pintar | ≤ 2 | 1 (`auth.me`) |
+| Pantallas del menú construidas | 17 | 17 |
 | Scroll horizontal entre 320 y 1920 px | ninguno | regla dura en `src/estilos/base.css` |
 
 ## Qué está verificado contra la base real
@@ -65,7 +66,7 @@ No son estimaciones: cada cifra se comparó con lo que devuelve Postgres.
 | Totales de presupuesto | Los 10 presupuestos reales contra su `total_venta` guardado |
 | Guardado atómico | Presupuesto de prueba con un bloque de 6 líneas más una suelta: el servidor emparejó las 6 con su bloque, dejó la suelta en NULL y recalculó el subtotal del bloque (285.250) desde las líneas guardadas. Archivado después; los 10 reales intactos |
 | Traspaso al aprobar (migración 0014) | Aprobación completa de un presupuesto de prueba: la lista de compras salió con sus 7 precios reales sumando 306.250, y la pestaña mostró «Presupuestado $306.250» donde antes había $0. Proyecto y presupuesto de prueba archivados después; los datos reales, en sus cifras de partida |
-| Responsive | Las 11 rutas a 320 px y a 1920 px, una por una, sin scroll horizontal |
+| Responsive | Las 23 rutas a 320 px, una por una, sin scroll horizontal |
 
 Antes de esa prueba, `pyg_presupuesto_productos` tenía **cero filas**: el
 camino de bloques nunca se había ejercitado con datos reales.

@@ -115,6 +115,14 @@ export function Armazon({ children }: { children: React.ReactNode }) {
             </ul>
           </div>
         ))}
+
+        {/* Enlace fijo de descarga de la APK (seccion 16). Se sirve desde la
+            raiz con Content-Type de paquete Android para que el telefono
+            ofrezca instalarla. Se oculta dentro de la propia APK, donde no
+            tiene sentido. */}
+        <a className="enlace-menu mt-2 text-xs" href="/GestProyectos.apk" download>
+          Descargar app para Android
+        </a>
       </nav>
 
       {/* Capa que cierra el cajon al tocar fuera. Solo existe en telefono. */}

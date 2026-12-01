@@ -35,9 +35,8 @@ const Compras     = lazy(() => import('./proyecto/Compras'));
 const Ficha       = lazy(() => import('./proyecto/FichaTecnica'));
 const Planos      = lazy(() => import('./proyecto/Planos'));
 const Optims      = lazy(() => import('./proyecto/Optimizaciones'));
-const Pendiente   = lazy(() => import('./proyecto/Pendiente'));
 
-type Pestana = { id: string; texto: string; etapa?: number };
+type Pestana = { id: string; texto: string };
 
 const PESTANAS: readonly Pestana[] = [
   { id: 'resumen',        texto: 'Resumen' },
@@ -182,12 +181,6 @@ export default function ProyectoDetalle() {
         {activa === 'ficha' && <Ficha proyecto={datos} />}
         {activa === 'planos' && <Planos proyecto={datos} />}
         {activa === 'optimizaciones' && <Optims proyecto={datos} />}
-        {PESTANAS.find((p) => p.id === activa)?.etapa && (
-          <Pendiente
-            titulo={PESTANAS.find((p) => p.id === activa)!.texto}
-            etapa={PESTANAS.find((p) => p.id === activa)!.etapa!}
-          />
-        )}
       </Suspense>
 
       {cargando && <p className="mt-3 text-sm text-[var(--color-texto-suave)]">Actualizando…</p>}

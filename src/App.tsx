@@ -27,11 +27,11 @@ const Cuentas       = lazy(() => import('./paginas/Cuentas'));
 const CostosGlobal  = lazy(() => import('./paginas/Costos'));
 const Informes      = lazy(() => import('./paginas/Informes'));
 const Kpis          = lazy(() => import('./paginas/Kpis'));
+const Plantillas    = lazy(() => import('./paginas/Plantillas'));
 const Referencias   = lazy(() => import('./paginas/Referencias'));
 const UsuariosPag   = lazy(() => import('./paginas/Usuarios'));
 const Papelera      = lazy(() => import('./paginas/Papelera'));
 const PresupuestoEditor = lazy(() => import('./paginas/PresupuestoEditor'));
-const EnConstruccion = lazy(() => import('./paginas/EnConstruccion'));
 
 export default function App() {
   const { usuario, comprobando } = useSesion();
@@ -62,15 +62,12 @@ export default function App() {
           <Route path="/costos"      element={<CostosGlobal />} />
           <Route path="/informes"    element={<Informes />} />
           <Route path="/kpis"        element={<Kpis />} />
+          <Route path="/plantillas"  element={<Plantillas />} />
           <Route path="/referencias" element={<Referencias />} />
           <Route path="/usuarios"    element={<UsuariosPag />} />
           <Route path="/papelera"    element={<Papelera />} />
           <Route path="/presupuestos/:id" element={<PresupuestoEditor />} />
 
-          {/* Pendientes de las etapas 6 a 13 del orden de construccion.
-              Cada una declara que trae, para que la pantalla diga en que
-              esta en vez de dar un 404. */}
-          <Route path="/plantillas"  element={<EnConstruccion titulo="Productos estándar" etapa={7} />} />
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

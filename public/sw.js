@@ -16,7 +16,10 @@
  * Storage queda fuera a proposito: sus URLs van firmadas y caducan, cachear
  * una solo guardaria un enlace muerto.
  */
-const VERSION = 'gespro-v1';
+// v4: al cambiar el nombre, el handler de activate borra las caches
+// anteriores. Es lo que purga de los telefonos el index.html de 446 KB de
+// la version vieja, que si no seguiria sirviendose desde la cache.
+const VERSION = 'gespro-v4';
 const SHELL = [
   '/',
   '/index.html',
