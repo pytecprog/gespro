@@ -1,0 +1,409 @@
+/**
+ * Capa base y componentes compartidos.
+ *
+ * Todas las clases que repiten medida viven aqui, no en los componentes.
+ * Las dos piezas que resuelven el requisito central de la seccion 5:
+ *
+ *   .rejilla-kpis  usa repeat(auto-fit, minmax(...)), nunca un numero fijo
+ *                  de columnas: repeat(4,1fr) en un telefono era lo que se
+ *                  salia de la pantalla.
+ *   .tabla-fichas  convierte la tabla en tarjetas bajo 48rem, con etiqueta
+ *                  y valor por celda. El scroll horizontal era el parche
+ *                  anterior y queda prohibido.
+ */
+@import './tokens.css';
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    /* Ninguna pantalla produce scroll horizontal entre 320 y 1920 px. */
+    overflow-x: hidden;
+  }
+
+  /* Foco visible en todo lo enfocable: la seccion 5 exige navegacion
+     completa por teclado. El :focus-visible evita el anillo al hacer clic
+     con el raton, que es lo que lleva a la gente a desactivarlo. */
+  :focus-visible {
+    outline: 2px solid var(--color-primario);
+    outline-offset: 2px;
+    border-radius: 0.25rem;
+  }
+
+  h1, h2, h3 { margin: 0; font-weight: 600; line-height: 1.25; }
+
+  /* Las cifras en tabular para que las columnas de montos se alineen. */
+  .cifra {
+    font-family: var(--font-cifra);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  /* ---------- Armazon ----------
+     Movil primero: una columna con el menu fuera de pantalla. A partir de
+     64rem el menu pasa a columna fija y deja de ser cajon. Es la unica
+     media query de layout que necesita la aplicacion, porque todo lo demas
+     es auto-fit. */
+  .armazon {
+    display: grid;
+    grid-template-areas: "barra" "contenido";
+    grid-template-rows: auto 1fr;
+    min-block-size: 100dvh;
+  }
+
+  .armazon-barra {
+    grid-area: barra;
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--color-borde);
+    background: var(--color-superficie);
+  }
+
+  .armazon-menu {
+    grid-area: menu;
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: 5;
+    inline-size: 15rem;
+    max-inline-size: 85vw;
+    padding: 0.75rem 0.5rem;
+    overflow-y: auto;
+    border-inline-end: 1px solid var(--color-borde);
+    background: var(--color-superficie);
+    transform: translateX(-100%);
+    transition: transform 180ms ease;
+  }
+  .armazon[data-cajon="abierto"] .armazon-menu { transform: translateX(0); }
+
+  .armazon-velo {
+    position: fixed;
+    inset: 0;
+    z-index: 4;
+    display: none;
+    border: none;
+    background: rgb(0 0 0 / 0.5);
+  }
+  .armazon[data-cajon="abierto"] .armazon-velo { display: block; }
+
+  .armazon-contenido {
+    grid-area: contenido;
+    /* min-inline-size: 0 impide que una tabla ancha estire la celda del
+       grid y produzca el scroll horizontal que prohibe la seccion 5. */
+    min-inline-size: 0;
+    padding: 1rem 0.75rem 2rem;
+  }
+
+  .enlace-menu {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--spacing-tactil);
+    padding-inline: 0.75rem;
+    border-radius: var(--radius-control);
+    color: var(--color-texto-suave);
+    text-decoration: none;
+  }
+  .enlace-menu:hover { background: var(--color-superficie-alta); color: var(--color-texto); }
+  .enlace-menu.active {
+    background: var(--color-primario-tenue);
+    color: var(--color-primario);
+    font-weight: 600;
+  }
+
+  @media (min-width: 64rem) {
+    .armazon {
+      grid-template-areas: "menu barra" "menu contenido";
+      grid-template-columns: 15rem 1fr;
+    }
+    .armazon-menu {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+      block-size: 100dvh;
+      inline-size: auto;
+      max-inline-size: none;
+      transform: none;
+    }
+    .armazon-hamburguesa { display: none; }
+    .armazon[data-cajon="abierto"] .armazon-velo { display: none; }
+    .armazon-contenido { padding-inline: 1.5rem; }
+  }
+
+  /* ---------- Superficies ---------- */
+  .ficha {
+    background: var(--color-superficie);
+    border: 1px solid var(--color-borde-suave);
+    border-radius: var(--radius-ficha);
+  }
+
+  /* ---------- Rejillas elasticas ----------
+     minmax con auto-fit: el navegador decide cuantas columnas caben. A
+     320 px cae a una sola sin media query y sin desbordar. */
+  .rejilla-kpis {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+  }
+
+  .rejilla-campos {
+    display: grid;
+    gap: 0.875rem 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  }
+
+  .rejilla-fichas {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  }
+
+  /* ---------- Controles ----------
+     min-height tactil en todos: los btn-sm de la version anterior eran
+     inaccesibles con el dedo. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: var(--spacing-tactil);
+    padding-inline: 0.9rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-control);
+    background: var(--color-superficie-alta);
+    color: var(--color-texto);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 120ms ease, border-color 120ms ease;
+  }
+  .btn:hover:not(:disabled) { background: color-mix(in oklab, var(--color-superficie-alta), white 8%); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .btn-primario {
+    background: var(--color-primario);
+    color: #08121f;
+    font-weight: 600;
+  }
+  .btn-primario:hover:not(:disabled) { background: var(--color-primario-fuerte); color: var(--color-texto); }
+
+  .btn-peligro { background: var(--color-peligro-tenue); border-color: var(--color-peligro); color: var(--color-peligro); }
+  .btn-plano   { background: transparent; border-color: var(--color-borde); }
+
+  /* Icono solo: cuadrado tactil, sin padding lateral que lo deforme. */
+  .btn-icono { inline-size: var(--spacing-tactil); padding-inline: 0; }
+
+  .campo-etiqueta {
+    display: block;
+    margin-bottom: 0.3rem;
+    color: var(--color-texto-suave);
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
+  .campo {
+    inline-size: 100%;
+    min-height: var(--spacing-tactil);
+    padding: 0.5rem 0.65rem;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radius-control);
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    font: inherit;
+    /* Sin esto el formulario desborda su contenedor en cuanto hay padding. */
+    box-sizing: border-box;
+  }
+  .campo:focus { border-color: var(--color-primario); }
+  .campo[aria-invalid='true'] { border-color: var(--color-peligro); }
+
+  /* iOS hace zoom al enfocar un input de menos de 16 px. En la APK eso
+     descoloca toda la pantalla. */
+  @media (max-width: 48rem) {
+    .campo { font-size: 1rem; }
+  }
+
+  /* ---------- Insignias de estado ----------
+     Llevan punto + texto: el color no es el unico portador del mensaje. */
+  .insignia {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.15rem 0.5rem;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* El tono llega como data-tono desde Insignia.tsx. Tenerlo aqui y no en un
+     atributo style mantiene la regla de cero estilos inline. */
+  .insignia[data-tono="neutro"]  { color: var(--color-texto-suave); background: transparent; }
+  .insignia[data-tono="exito"]   { color: var(--color-exito);   background: var(--color-exito-tenue); }
+  .insignia[data-tono="info"]    { color: var(--color-info);    background: var(--color-info-tenue); }
+  .insignia[data-tono="alerta"]  { color: var(--color-alerta);  background: var(--color-alerta-tenue); }
+  .insignia[data-tono="peligro"] { color: var(--color-peligro); background: var(--color-peligro-tenue); }
+
+  /* ---------- Tabla que se vuelve tarjetas ----------
+     Hasta 48rem cada fila es una ficha y cada celda muestra su etiqueta
+     desde data-etiqueta. Sustituye al scroll horizontal. */
+  .tabla-fichas {
+    inline-size: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+  .tabla-fichas th {
+    padding: 0.5rem 0.65rem;
+    border-bottom: 1px solid var(--color-borde);
+    color: var(--color-texto-suave);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+  .tabla-fichas td {
+    padding: 0.55rem 0.65rem;
+    border-bottom: 1px solid var(--color-borde-suave);
+    vertical-align: middle;
+  }
+  .tabla-fichas tbody tr:hover { background: var(--color-superficie-alta); }
+  .tabla-fichas .num { text-align: right; }
+
+  @media (max-width: 48rem) {
+    .tabla-fichas thead { display: none; }
+    .tabla-fichas, .tabla-fichas tbody, .tabla-fichas tr, .tabla-fichas td { display: block; }
+    .tabla-fichas tr {
+      margin-bottom: 0.625rem;
+      padding: 0.25rem 0.75rem;
+      border: 1px solid var(--color-borde-suave);
+      border-radius: var(--radius-ficha);
+      background: var(--color-superficie);
+    }
+    .tabla-fichas tbody tr:hover { background: var(--color-superficie); }
+    .tabla-fichas td {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-inline: 0;
+      border-bottom: 1px solid var(--color-borde-suave);
+      text-align: left;
+    }
+    .tabla-fichas tr td:last-child { border-bottom: none; }
+    .tabla-fichas td::before {
+      content: attr(data-etiqueta);
+      flex: 0 0 auto;
+      color: var(--color-texto-suave);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    /* Una celda sin etiqueta (la de acciones) ocupa la fila completa. */
+    .tabla-fichas td[data-etiqueta='']::before { content: none; }
+    .tabla-fichas .num { text-align: right; }
+  }
+
+  /* ---------- Modal ----------
+     A pantalla completa en telefono y centrado en escritorio (seccion 5).
+     El <dialog> nativo trae el foco atrapado y el cierre con Escape; aqui
+     solo se le da forma. */
+  .modal {
+    margin: auto;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: inherit;
+    max-inline-size: none;
+    max-block-size: none;
+  }
+  .modal::backdrop { background: rgb(0 0 0 / 0.6); }
+
+  .modal-caja {
+    display: flex;
+    flex-direction: column;
+    inline-size: 100vw;
+    block-size: 100dvh;
+    background: var(--color-superficie);
+    border: 1px solid var(--color-borde);
+  }
+
+  .modal-cabecera {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--color-borde);
+  }
+
+  /* El cuerpo es el unico que scrollea: la cabecera y el pie quedan fijos,
+     asi que el boton de guardar siempre esta al alcance del pulgar. */
+  .modal-cuerpo { flex: 1 1 auto; padding: 1rem; overflow-y: auto; }
+
+  .modal-pie {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 0.5rem;
+    justify-content: flex-end;
+    padding: 0.75rem 1rem;
+    border-top: 1px solid var(--color-borde);
+  }
+
+  @media (min-width: 48rem) {
+    .modal-caja {
+      inline-size: min(40rem, calc(100vw - 3rem));
+      block-size: auto;
+      max-block-size: calc(100dvh - 4rem);
+      border-radius: var(--radius-ficha);
+    }
+  }
+
+  /* ---------- Barra de avance ---------- */
+  .barra {
+    block-size: 0.5rem;
+    inline-size: 100%;
+    min-inline-size: 3.5rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--color-borde);
+  }
+  .barra > span {
+    display: block;
+    block-size: 100%;
+    /* --avance lo pone el componente: es un dato, no una medida de layout. */
+    inline-size: var(--avance, 0%);
+    border-radius: 999px;
+    background: var(--color-primario);
+  }
+}
+
+@layer utilities {
+  /* Visible solo para lectores de pantalla. */
+  .solo-lector {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

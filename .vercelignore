@@ -1,0 +1,40 @@
+# Lo que NO debe salir en el despliegue.
+#
+# Con el build de Vite solo se sirve dist/, pero esta lista sigue siendo un
+# limite de seguridad: reduce lo que se sube y evita que un cambio de
+# framework deje un dump accesible por URL. Sin ella, el dump con RUTs,
+# contactos y usuarios.clave_hash seria descargable del sitio publico.
+
+# Credenciales
+.env
+.env.*
+!.env.example
+
+# Dumps con datos reales de clientes (RUTs, contactos, usuarios.clave_hash)
+deploy_datos_completo.sql
+deploy_pyg_tablas.sql
+taller41_gesproV3_vf.sql
+*_dump.sql
+*.sql.gz
+
+# Migraciones y documentacion interna: no son parte del sitio
+supabase/
+*.md
+
+# Los archivos de proyecto viven en Supabase Storage, no junto al index
+uploads/
+
+# El proyecto Android y lo que alimenta la APK: decenas de MB que no son el
+# sitio. La APK compilada si se publica, pero desde public/, que Vite copia
+# a dist/ para tener el enlace de descarga fijo de la seccion 16.
+android/
+assets/
+herramientas/
+www/
+apk/
+
+# Desarrollo
+node_modules/
+.git/
+.claude/
+dist/

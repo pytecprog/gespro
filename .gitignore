@@ -1,0 +1,40 @@
+# --- Secretos: NUNCA versionar ---
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# --- Dumps de BD con datos reales (RUTs, contactos, hashes de clave) ---
+deploy_datos_completo.sql
+deploy_pyg_tablas.sql
+taller41_gesproV3_vf.sql
+*_dump.sql
+*.sql.gz
+
+# --- Dependencias y build ---
+node_modules/
+dist/
+.vercel
+.DS_Store
+
+# --- Archivos subidos por usuarios: viven en Supabase Storage ---
+uploads/
+
+# --- Capacitor / Android ---
+android/.gradle/
+android/app/build/
+android/build/
+android/local.properties
+android/.idea/
+android/capacitor-cordova-android-plugins/
+www/
+apk/
+
+# Las APK compiladas no se versionan... salvo la que se publica en el sitio:
+# la seccion 16 pide un enlace de descarga fijo, y Vite solo copia a dist/
+# lo que este en public/, asi que el build de Vercel la necesita en el repo.
+*.apk
+!public/GestProyectos.apk
+
+# Cache incremental de tsc
+*.tsbuildinfo

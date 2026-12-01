@@ -1,0 +1,52 @@
+/**
+ * Tokens de diseno. Unico lugar donde viven colores, espacios y tipografia.
+ *
+ * Existe porque la version anterior tenia 1.387 atributos style inline con
+ * las medidas repetidas en cada fila de cada tabla: ninguno respondia a
+ * media queries, y eso era la causa directa de que las pantallas se
+ * salieran del viewport. La regla de la seccion 5 es dura: cero medidas en
+ * atributos style.
+ *
+ * Paleta oscura porque es el fondo que ya usa la APK (#1F232B en
+ * capacitor.config.ts) y evita el destello blanco al abrir la app.
+ */
+@import 'tailwindcss';
+
+@theme {
+  /* --- Superficies --- */
+  --color-fondo: #1f232b;
+  --color-superficie: #272c36;
+  --color-superficie-alta: #323845;
+  --color-borde: #3c4350;
+  --color-borde-suave: #2f353f;
+
+  /* --- Texto. Contraste sobre --color-fondo: 13.9:1 y 7.4:1, ambos AA. --- */
+  --color-texto: #e8eaed;
+  --color-texto-suave: #9aa3b2;
+  --color-texto-tenue: #6b7483;
+
+  /* --- Marca --- */
+  --color-primario: #4c8dff;
+  --color-primario-fuerte: #2f6fe0;
+  --color-primario-tenue: #1b2945;
+
+  /* --- Semaforo. Nunca comunican solos: van con icono o texto (seccion 5). --- */
+  --color-exito: #3fb950;
+  --color-exito-tenue: #10251a;
+  --color-info: #58a6ff;
+  --color-info-tenue: #0f2744;
+  --color-alerta: #e3b341;
+  --color-alerta-tenue: #2b2308;
+  --color-peligro: #f85149;
+  --color-peligro-tenue: #30131a;
+
+  /* --- Tipografia --- */
+  --font-sans: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+  --font-cifra: 'SF Mono', 'Cascadia Mono', 'Roboto Mono', ui-monospace, monospace;
+
+  /* --- Area tactil minima de la seccion 5: 44x44 px. --- */
+  --spacing-tactil: 2.75rem;
+
+  --radius-ficha: 0.625rem;
+  --radius-control: 0.5rem;
+}

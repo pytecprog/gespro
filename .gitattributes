@@ -1,0 +1,12 @@
+# El repositorio se construye en Linux (Vercel) y se edita en Windows.
+# Normalizar a LF evita que un commit desde Windows cambie cada linea de
+# cada archivo y que un script con CRLF falle en el build.
+* text=auto eol=lf
+
+# Binarios: que git no intente convertir nada.
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.webp  binary
+*.apk   binary
+*.keystore binary
