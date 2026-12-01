@@ -12,6 +12,7 @@
  * una migracion aditiva que agregue cobrado/saldo a esa funcion.
  */
 import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { consultar } from '../api/cliente';
 import type { EstadoProyecto, Proyecto } from '../api/tipos';
 import { useRecurso } from '../lib/useRecurso';
@@ -46,7 +47,14 @@ export default function Proyectos() {
   }
 
   const columnas: readonly Columna<Proyecto>[] = [
-    { titulo: 'Proyecto', celda: (p) => <span className="font-medium">{p.nombre}</span> },
+    {
+      titulo: 'Proyecto',
+      celda: (p) => (
+        <Link to={`/proyectos/${p.id}`} className="font-medium text-[var(--color-primario)]">
+          {p.nombre}
+        </Link>
+      ),
+    },
     { titulo: 'Cliente', celda: (p) => p.cliente_nombre ?? '—' },
     { titulo: 'Tipo', celda: (p) => p.tipo ?? '—' },
     {

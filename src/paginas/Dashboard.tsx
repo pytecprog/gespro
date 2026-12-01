@@ -93,7 +93,7 @@ export default function Dashboard() {
               {abiertos.slice(0, 6).map((p) => (
                 <Link
                   key={p.id}
-                  to="/proyectos"
+                  to={`/proyectos/${p.id}`}
                   className="ficha flex flex-col gap-2 p-3 no-underline text-inherit hover:border-[var(--color-primario)]"
                 >
                   <span className="font-medium">{p.nombre}</span>

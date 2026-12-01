@@ -376,6 +376,72 @@
     }
   }
 
+  /* ---------- Cabecera y pestañas del detalle de proyecto ----------
+     La cabecera queda pegada bajo la barra superior para que nombre,
+     estado, avance, valor y saldo esten siempre a la vista (seccion 8.3).
+
+     Las pestañas scrollean en horizontal SOLO ellas: es el unico sitio
+     donde se admite, porque son una barra de navegacion corta y la
+     alternativa (envolverlas en varias lineas) empuja el contenido fuera
+     de la pantalla en telefono. La prohibicion de la seccion 5 apunta al
+     scroll de la PAGINA y al de las tablas anchas. */
+  .cabecera-proyecto {
+    position: sticky;
+    inset-block-start: 3.25rem;
+    z-index: 2;
+    margin-block-end: 1rem;
+    padding-block-end: 0.5rem;
+    border-block-end: 1px solid var(--color-borde);
+    background: var(--color-fondo);
+  }
+
+  .dato-cabecera {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+  .dato-cabecera dt {
+    color: var(--color-texto-suave);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .dato-cabecera dd { margin: 0; font-weight: 500; }
+
+  .pestanas {
+    display: flex;
+    gap: 0.25rem;
+    margin-block-start: 0.75rem;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    /* Sin esto, la barra de pestañas estira el grid del armazon y arrastra
+       toda la pagina al scroll horizontal. */
+    max-inline-size: 100%;
+  }
+
+  .pestana {
+    flex: 0 0 auto;
+    min-block-size: var(--spacing-tactil);
+    padding-inline: 0.75rem;
+    border: none;
+    border-block-end: 2px solid transparent;
+    background: transparent;
+    color: var(--color-texto-suave);
+    font: inherit;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .pestana:hover { color: var(--color-texto); }
+  /* aria-current es la fuente de verdad del estado activo: el estilo sigue
+     al atributo de accesibilidad, no al reves. */
+  .pestana[aria-current="page"] {
+    border-block-end-color: var(--color-primario);
+    color: var(--color-primario);
+    font-weight: 600;
+  }
+
   /* ---------- Barra de avance ---------- */
   .barra {
     block-size: 0.5rem;

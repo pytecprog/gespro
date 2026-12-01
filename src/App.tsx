@@ -16,6 +16,7 @@ import Login from './auth/Login';
 const Dashboard     = lazy(() => import('./paginas/Dashboard'));
 const Clientes      = lazy(() => import('./paginas/Clientes'));
 const Proyectos     = lazy(() => import('./paginas/Proyectos'));
+const ProyectoDetalle = lazy(() => import('./paginas/ProyectoDetalle'));
 const Equipo        = lazy(() => import('./paginas/Equipo'));
 const Materiales    = lazy(() => import('./paginas/Materiales'));
 const EnConstruccion = lazy(() => import('./paginas/EnConstruccion'));
@@ -38,6 +39,7 @@ export default function App() {
           <Route path="/" element={<Dashboard />} />
           <Route path="/clientes" element={<Clientes />} />
           <Route path="/proyectos" element={<Proyectos />} />
+          <Route path="/proyectos/:id" element={<ProyectoDetalle />} />
           <Route path="/equipo" element={<Equipo />} />
           <Route path="/materiales" element={<Materiales />} />
 

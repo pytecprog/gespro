@@ -166,6 +166,7 @@ export type Abono = {
   forma_pago: string | null;
   num_documento: string | null;
   estado: EstadoAbono | null;
+  observaciones: string | null;
   deleted_at: string | null;
   proyecto_nombre?: string | null;
 };
@@ -194,6 +195,7 @@ export type Hito = {
   estado: 'Pendiente' | 'Completado' | 'Atrasado' | null;
   responsable: string | null;
   impacto: 'Alto' | 'Medio' | 'Bajo' | null;
+  observaciones: string | null;
   deleted_at: string | null;
 };
 
@@ -345,4 +347,19 @@ export type Indicadores = {
   uf?: number | null;
   dolar?: number | null;
   utm?: number | null;
+};
+
+/**
+ * Lo que devuelve proyectos.get: el proyecto con sus hijos anidados en UNA
+ * consulta. Es lo que permite que el detalle cargue con una sola llamada en
+ * vez de las cinco que haria pidiendo cada lista por separado.
+ *
+ * Ojo: NO incluye adicionales. Esos van por adicionales.list, y por eso esa
+ * pestaña carga por demanda.
+ */
+export type ProyectoDetalle = Proyecto & {
+  costos: Costo[];
+  abonos: Abono[];
+  hitos: Hito[];
+  planos: Plano[];
 };
