@@ -194,3 +194,24 @@ export function productividad(
     hasta: hasta ?? hoySantiago(),
   };
 }
+
+/**
+ * Avance que se MUESTRA de una tarea.
+ *
+ * Replica sincronizar_hoja(), que al guardar fuerza avance = 100 cuando el
+ * estado es Completada. Hace falta porque 43 de las 53 tareas completadas
+ * que vinieron de MySQL tienen avance = 0: nunca pasaron por la API nueva,
+ * asi que la regla no se les aplico. Sin esto la pantalla se contradice —
+ * "Completada" con la barra en cero— y ademas contradice al proyecto, cuyo
+ * avance se calcula contando ESTADOS, no avances.
+ *
+ * Solo afecta a la presentacion: no escribe nada. Corregir las filas es un
+ * UPDATE de una linea y una decision del usuario.
+ */
+export function avanceMostrado(
+  estado: string | null | undefined,
+  avance: number | null | undefined,
+): number {
+  if (estado === 'Completada') return 100;
+  return Math.max(0, Math.min(100, avance ?? 0));
+}

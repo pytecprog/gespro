@@ -442,6 +442,102 @@
     font-weight: 600;
   }
 
+  /* ---------- Arbol de tareas (dos niveles) ----------
+     La jerarquia se marca con sangria y una linea a la izquierda, no con
+     una tabla anidada: a 360 px una tabla dentro de otra no cabe. */
+  .tarea { padding-block: 0.25rem; }
+
+  .tarea-hija {
+    padding-inline-start: 0.75rem;
+    border-inline-start: 2px solid var(--color-borde);
+  }
+
+  /* ---------- Gantt semanal ----------
+     Ocho columnas no caben en 360 px y un Gantt no se puede convertir en
+     tarjetas sin dejar de ser un Gantt: la rejilla de dias ES la
+     informacion. Asi que scrollea EL MARCO, no la pagina, igual que la
+     barra de pestañas. La prohibicion de la seccion 5 apunta al scroll de
+     la pagina y a las tablas de datos que si se pueden fichar.
+
+     La primera columna queda pegada para no perder de vista que tarea es
+     cada fila al desplazarse. */
+  .gantt-marco {
+    /* Posicionado para que el <caption> con .solo-lector, que es
+       position:absolute, se situe respecto a este marco y no respecto al
+       documento. */
+    position: relative;
+    max-inline-size: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--color-borde-suave);
+    border-radius: var(--radius-ficha);
+    background: var(--color-superficie);
+  }
+
+  .gantt {
+    inline-size: 100%;
+    min-inline-size: 34rem;
+    border-collapse: collapse;
+  }
+
+  .gantt th,
+  .gantt td {
+    padding: 0.4rem 0.35rem;
+    border-block-end: 1px solid var(--color-borde-suave);
+    text-align: center;
+  }
+
+  .gantt thead th {
+    position: sticky;
+    inset-block-start: 0;
+    background: var(--color-superficie-alta);
+    color: var(--color-texto-suave);
+    font-weight: 600;
+  }
+
+  /* Columna de la tarea: pegada a la izquierda y con ancho propio. */
+  .gantt .gantt-tarea {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    inline-size: 11rem;
+    min-inline-size: 11rem;
+    background: var(--color-superficie);
+    text-align: start;
+    font-weight: 500;
+  }
+  .gantt thead .gantt-tarea { background: var(--color-superficie-alta); z-index: 2; }
+
+  /* Columna de hoy resaltada, como en la version anterior. */
+  .gantt [data-hoy='si'] { background: var(--color-primario-tenue); }
+
+  .gantt-barra {
+    /* Igual que el marco, y por un motivo medido: el .solo-lector de cada
+       barra es position:absolute, y sin ancestro posicionado se colocaba
+       contra el documento. Los de viernes a domingo caian mas alla del
+       viewport y estiraban <html> a 427 px en una pantalla de 381, que es
+       exactamente el scroll horizontal que la seccion 5 prohibe. */
+    position: relative;
+    display: block;
+    block-size: 1.1rem;
+    inline-size: 100%;
+    border-radius: 0.2rem;
+    background: var(--color-primario);
+  }
+
+  /* Color por prioridad. */
+  .gantt-barra[data-prioridad='Alta']    { background: var(--color-alerta); }
+  .gantt-barra[data-prioridad='Urgente'] { background: var(--color-peligro); }
+
+  /* Opacidad por estado: los tres valores de la seccion 8.5. El estado
+     tambien viaja en el title y en texto para lector de pantalla, porque
+     la opacidad sola no comunica (seccion 5). */
+  .gantt-barra[data-estado='Pendiente']  { opacity: 0.5; }
+  .gantt-barra[data-estado='En curso']   { opacity: 0.85; }
+  .gantt-barra[data-estado='Completada'] { opacity: 1; }
+
+  /* Muestra de la leyenda. */
+  .gantt-muestra { inline-size: 1.5rem; block-size: 0.7rem; }
+
   /* ---------- Barra de avance ---------- */
   .barra {
     block-size: 0.5rem;
