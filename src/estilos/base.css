@@ -571,6 +571,43 @@
     background: var(--color-superficie-alta);
   }
 
+  /* ---------- Serie historica de un KPI ----------
+     Barras proporcionales, con la altura en una variable CSS que pone el
+     componente: es un dato, no una medida de layout. */
+  .serie {
+    display: flex;
+    gap: 0.25rem;
+    align-items: flex-end;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    block-size: 7rem;
+  }
+  .serie-punto {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    block-size: 100%;
+    min-inline-size: 0;
+  }
+  .serie-barra {
+    inline-size: 100%;
+    block-size: var(--alto, 2%);
+    border-radius: 0.15rem 0.15rem 0 0;
+    background: var(--color-borde);
+  }
+  .serie-barra[data-tono="exito"]   { background: var(--color-exito); }
+  .serie-barra[data-tono="info"]    { background: var(--color-info); }
+  .serie-barra[data-tono="alerta"]  { background: var(--color-alerta); }
+  .serie-barra[data-tono="peligro"] { background: var(--color-peligro); }
+  .serie-etiqueta {
+    margin-block-start: 0.25rem;
+    color: var(--color-texto-tenue);
+    font-size: 0.65rem;
+  }
+
   /* ---------- Barra de avance ---------- */
   .barra {
     block-size: 0.5rem;
