@@ -54,6 +54,21 @@ La sección 5 de la especificación fija límites que se miden, no se estiman:
 | Llamadas API antes de pintar | ≤ 2 | 1 (`auth.me`) |
 | Scroll horizontal entre 320 y 1920 px | ninguno | regla dura en `src/estilos/base.css` |
 
+## Qué está verificado contra la base real
+
+No son estimaciones: cada cifra se comparó con lo que devuelve Postgres.
+
+| Qué | Cómo |
+|---|---|
+| `dias_habiles` | 11 rangos contra la función SQL, incluidos el 18-19 de septiembre, un año bisiesto, un domingo suelto y un rango invertido |
+| Valor, descuento y margen | Los 14 proyectos vivos, 5 comprobaciones cada uno, con `neto + IVA = total` exacto |
+| Totales de presupuesto | Los 10 presupuestos reales contra su `total_venta` guardado |
+| Guardado atómico | Presupuesto de prueba con un bloque de 6 líneas más una suelta: el servidor emparejó las 6 con su bloque, dejó la suelta en NULL y recalculó el subtotal del bloque (285.250) desde las líneas guardadas. Archivado después; los 10 reales intactos |
+| Responsive | Las 11 rutas a 320 px y a 1920 px, una por una, sin scroll horizontal |
+
+Antes de esa prueba, `pyg_presupuesto_productos` tenía **cero filas**: el
+camino de bloques nunca se había ejercitado con datos reales.
+
 ## Estructura
 
 ```
