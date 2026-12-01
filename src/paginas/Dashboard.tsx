@@ -15,15 +15,39 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { consultar } from '../api/cliente';
-import type { Indicadores, Proyecto } from '../api/tipos';
+import type { Indicador, Indicadores, Proyecto } from '../api/tipos';
+import { CLAVES_INDICADOR, sinValor } from '../api/tipos';
 import { useRecurso } from '../lib/useRecurso';
-import { fecha, miles, pesos } from '../lib/formato';
+import { fecha, pesos, pesosExactos } from '../lib/formato';
 import { Encabezado } from '../componentes/Armazon';
 import { Kpi, Barra } from '../componentes/Kpi';
 import { Cargando, ErrorCarga } from '../componentes/Estados';
 import { Insignia, tonoProyecto } from '../componentes/Insignia';
 
 const ABIERTOS = ['Planificación', 'En ejecución', 'Pausado'];
+
+/** Nombres legibles de los cuatro indicadores que entrega la API. */
+const ETIQUETA: Record<string, string> = {
+  uf: 'UF', utm: 'UTM', uta: 'UTA', sueldo_minimo: 'Sueldo mínimo',
+};
+
+function valorDe(i: Indicador | Record<string, never> | undefined): string {
+  return sinValor(i) ? 'Sin dato' : pesosExactos((i as Indicador).valor);
+}
+
+/**
+ * Variacion contra el valor anterior. Existe porque lib/externo.ts pide la
+ * serie del año entero justamente para traer valor_ant: mostrar solo el
+ * valor desperdiciaria esa llamada.
+ */
+function variacionDe(i: Indicador | Record<string, never> | undefined): string | undefined {
+  if (sinValor(i)) return undefined;
+  const { valor, valor_ant } = i as Indicador;
+  if (valor_ant === null || valor_ant === 0) return undefined;
+  const pct = ((valor - valor_ant) / valor_ant) * 100;
+  const signo = pct > 0 ? '+' : '';
+  return `${signo}${pct.toFixed(2).replace('.', ',')}% vs. anterior`;
+}
 
 export default function Dashboard() {
   const proyectos = useRecurso(() => consultar<Proyecto[]>('proyectos', 'list'));
@@ -132,18 +156,34 @@ export default function Dashboard() {
 
       <section>
         <h2 className="mb-2 text-base">Indicadores del día</h2>
-        {indicadores.error ? (
+        {/* mindicador.cl puede tardar ~20 s: el servidor prueba dos URL con
+            timeout de 10 s por indicador. Sin este estado, durante ese rato
+            la pantalla decia "Sin dato" en los cuatro y parecia una averia
+            en vez de una espera. */}
+        {indicadores.cargando && !indicadores.datos ? (
+          <p className="ficha m-0 p-4 text-sm text-[var(--color-texto-suave)]">
+            Consultando mindicador.cl…
+          </p>
+        ) : indicadores.error || (indicadores.datos && CLAVES_INDICADOR.every((c) => sinValor(indicadores.datos?.[c]))) ? (
           // Un fallo de mindicador.cl no debe bloquear el dashboard
           // (seccion 16): se avisa y el resto de la pantalla sigue en pie.
-          <p className="m-0 text-sm text-[var(--color-texto-suave)]">
+          // El servicio devuelve {} por indicador cuando no responde, asi
+          // que "todos vacios" es indistinguible de "servicio caido" y se
+          // dice con esas palabras en vez de pintar cuatro rayas.
+          <p className="ficha m-0 p-4 text-sm text-[var(--color-texto-suave)]">
             <span aria-hidden="true">⚠ </span>
-            No se pudieron obtener los indicadores económicos.
+            mindicador.cl no responde. Los indicadores se actualizan solos cuando vuelva.
           </p>
         ) : (
           <div className="rejilla-kpis">
-            <Kpi etiqueta="UF" valor={indicadores.datos?.uf ? miles(indicadores.datos.uf) : '—'} />
-            <Kpi etiqueta="Dólar" valor={indicadores.datos?.dolar ? miles(indicadores.datos.dolar) : '—'} />
-            <Kpi etiqueta="UTM" valor={indicadores.datos?.utm ? miles(indicadores.datos.utm) : '—'} />
+            {CLAVES_INDICADOR.map((clave) => (
+              <Kpi
+                key={clave}
+                etiqueta={ETIQUETA[clave]}
+                valor={valorDe(indicadores.datos?.[clave])}
+                nota={variacionDe(indicadores.datos?.[clave])}
+              />
+            ))}
           </div>
         )}
       </section>

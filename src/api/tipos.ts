@@ -342,12 +342,29 @@ export type Plano = {
   subido_por: number | null;
 };
 
-/** Indicadores del dia desde mindicador.cl (seccion 16). */
-export type Indicadores = {
-  uf?: number | null;
-  dolar?: number | null;
-  utm?: number | null;
-};
+/**
+ * Indicadores del dia desde mindicador.cl (seccion 16).
+ *
+ * La forma la fija lib/externo.ts: cuatro claves fijas, cada una con el
+ * valor y el anterior (que es lo que permite mostrar la variacion), o un
+ * objeto VACIO cuando mindicador.cl no respondio. El objeto vacio no es un
+ * error: el servicio se consulta con timeout de 10 s y un fallo suyo no
+ * debe bloquear el dashboard.
+ *
+ * Ojo: no hay dolar. La seccion 8.1 menciona "UF, dolar y UTM", pero lo que
+ * la API pide de verdad es uf, utm, uta y sueldo_minimo.
+ */
+export type Indicador = { valor: number; valor_ant: number | null };
+
+export type Indicadores = Partial<Record<ClaveIndicador, Indicador | Record<string, never>>>;
+
+export const CLAVES_INDICADOR = ['uf', 'utm', 'uta', 'sueldo_minimo'] as const;
+export type ClaveIndicador = (typeof CLAVES_INDICADOR)[number];
+
+/** true cuando mindicador.cl no entrego ese indicador. */
+export function sinValor(i: Indicador | Record<string, never> | undefined): boolean {
+  return !i || typeof (i as Indicador).valor !== 'number';
+}
 
 /**
  * Lo que devuelve proyectos.get: el proyecto con sus hijos anidados en UNA

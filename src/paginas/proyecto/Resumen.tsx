@@ -8,7 +8,7 @@
 import type { ProyectoDetalle } from '../../api/tipos';
 import type { ValorDesglosado } from '../../lib/calculos';
 import { inicioEfectivo, productividad } from '../../lib/calculos';
-import { fecha, pesos, porcentaje } from '../../lib/formato';
+import { fecha, pesos, porcentaje, texto } from '../../lib/formato';
 import { Kpi } from '../../componentes/Kpi';
 import { Insignia, type Tono } from '../../componentes/Insignia';
 
@@ -65,7 +65,10 @@ export default function Resumen({ proyecto, valor, costos, cobrado, saldo }: Pro
             <Kpi
               etiqueta="Días hábiles"
               valor={prod.dias}
-              nota={`Desde ${fecha(inicio)}${prod.cerrado ? ' al cierre' : ' a hoy'} · el sábado cuenta`}
+              /* Las dos fechas reales del tramo, no una etiqueta vaga: un
+                 proyecto cerrado sin fecha_cierre cuenta hasta la de
+                 termino, y decir "al cierre" ahi seria falso. */
+              nota={`${fecha(inicio)} → ${fecha(prod.hasta)} · el sábado cuenta`}
             />
             <Kpi etiqueta="Facturación por día" valor={pesos(prod.facturacionDia)} />
             <Kpi etiqueta="Margen por día" valor={pesos(prod.margenDia)} />
@@ -119,13 +122,13 @@ export default function Resumen({ proyecto, valor, costos, cobrado, saldo }: Pro
         <h2 className="mb-2 text-base">Datos del proyecto</h2>
         <div className="ficha p-4">
           <dl className="rejilla-campos">
-            <div className="dato-cabecera"><dt>Tipo</dt><dd>{proyecto.tipo ?? '—'}</dd></div>
+            <div className="dato-cabecera"><dt>Tipo</dt><dd>{texto(proyecto.tipo)}</dd></div>
             <div className="dato-cabecera"><dt>Encargado</dt><dd>{proyecto.encargado_nombre ?? 'Sin asignar'}</dd></div>
             <div className="dato-cabecera">
               <dt>Prioridad</dt>
               <dd>
                 <Insignia tono={proyecto.prioridad === 'Alta' ? 'alerta' : 'neutro'}>
-                  {proyecto.prioridad ?? '—'}
+                  {texto(proyecto.prioridad)}
                 </Insignia>
               </dd>
             </div>
@@ -133,7 +136,7 @@ export default function Resumen({ proyecto, valor, costos, cobrado, saldo }: Pro
             <div className="dato-cabecera"><dt>Inicio</dt><dd>{fecha(proyecto.fecha_inicio)}</dd></div>
             <div className="dato-cabecera"><dt>Término</dt><dd>{fecha(proyecto.fecha_termino)}</dd></div>
             <div className="dato-cabecera"><dt>Cierre</dt><dd>{fecha(proyecto.fecha_cierre)}</dd></div>
-            <div className="dato-cabecera"><dt>Factura</dt><dd>{proyecto.factura ?? '—'} {proyecto.num_factura}</dd></div>
+            <div className="dato-cabecera"><dt>Factura</dt><dd>{texto(proyecto.factura)} {proyecto.num_factura}</dd></div>
           </dl>
           {proyecto.descripcion && (
             <p className="mt-3 mb-0 text-sm text-[var(--color-texto-suave)]">{proyecto.descripcion}</p>

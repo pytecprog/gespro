@@ -18,7 +18,7 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { consultar, enviar } from '../api/cliente';
 import type { ProyectoDetalle as Detalle } from '../api/tipos';
 import { useRecurso } from '../lib/useRecurso';
-import { pesos } from '../lib/formato';
+import { pesos, texto } from '../lib/formato';
 import { desglosarValor, sumaCobrado, sumaCostos } from '../lib/calculos';
 import { Cargando, ErrorCarga } from '../componentes/Estados';
 import { Insignia, tonoProyecto } from '../componentes/Insignia';
@@ -128,7 +128,7 @@ export default function ProyectoDetalle() {
         <dl className="rejilla-kpis">
           <div className="dato-cabecera">
             <dt>Cliente</dt>
-            <dd>{datos.cliente_nombre ?? '—'}</dd>
+            <dd>{texto(datos.cliente_nombre)}</dd>
           </div>
           <div className="dato-cabecera">
             <dt>Avance</dt>

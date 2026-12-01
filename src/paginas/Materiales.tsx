@@ -11,7 +11,7 @@ import { useState } from 'react';
 import { consultar, enviar } from '../api/cliente';
 import type { Material } from '../api/tipos';
 import { useRecurso } from '../lib/useRecurso';
-import { miles } from '../lib/formato';
+import { miles, texto } from '../lib/formato';
 import { Encabezado } from '../componentes/Armazon';
 import { Tabla, type Columna } from '../componentes/Tabla';
 import { Modal } from '../componentes/Modal';
@@ -66,7 +66,7 @@ export default function Materiales() {
       numerica: true,
       celda: (m) => ((m.largo * m.ancho) / 1_000_000).toFixed(2).replace('.', ','),
     },
-    { titulo: 'Descripción', celda: (m) => m.descripcion ?? '—' },
+    { titulo: 'Descripción', celda: (m) => texto(m.descripcion) },
     {
       titulo: 'Estado',
       celda: (m) => (

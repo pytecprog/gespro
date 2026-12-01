@@ -12,7 +12,7 @@
 import { useState } from 'react';
 import { enviar } from '../../api/cliente';
 import type { Hito, ProyectoDetalle } from '../../api/tipos';
-import { fecha } from '../../lib/formato';
+import { fecha, texto } from '../../lib/formato';
 import { diasHabiles } from '../../lib/calculos';
 import { Tabla, type Columna } from '../../componentes/Tabla';
 import { Modal } from '../../componentes/Modal';
@@ -76,14 +76,14 @@ export default function Hitos({ proyecto, onCambio }: { proyecto: ProyectoDetall
   }
 
   const columnas: readonly Columna<Hito>[] = [
-    { titulo: 'Tipo', celda: (h) => h.tipo_hito ?? '—' },
-    { titulo: 'Descripción', celda: (h) => h.descripcion ?? '—' },
+    { titulo: 'Tipo', celda: (h) => texto(h.tipo_hito) },
+    { titulo: 'Descripción', celda: (h) => texto(h.descripcion) },
     { titulo: 'Planificada', celda: (h) => fecha(h.fecha_plan) },
     { titulo: 'Real', celda: (h) => fecha(h.fecha_real) },
     { titulo: 'Desvío', celda: (h) => desvio(h) },
-    { titulo: 'Responsable', celda: (h) => h.responsable ?? '—' },
-    { titulo: 'Impacto', celda: (h) => h.impacto ?? '—' },
-    { titulo: 'Estado', celda: (h) => <Insignia tono={tono(h.estado)}>{h.estado ?? '—'}</Insignia> },
+    { titulo: 'Responsable', celda: (h) => texto(h.responsable) },
+    { titulo: 'Impacto', celda: (h) => texto(h.impacto) },
+    { titulo: 'Estado', celda: (h) => <Insignia tono={tono(h.estado)}>{texto(h.estado)}</Insignia> },
     {
       titulo: 'Acciones',
       sinEtiqueta: true,

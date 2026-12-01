@@ -152,6 +152,12 @@ export type Productividad = {
   semaforo: 'verde' | 'azul' | 'rojo';
   /** El proyecto esta cerrado: la duracion ya no avanza. */
   cerrado: boolean;
+  /**
+   * Fecha hasta la que se contaron los dias. Se devuelve porque un proyecto
+   * cerrado sin fecha_cierre cae en fecha_termino, y la pantalla no puede
+   * decir "al cierre" de una fecha de cierre que no existe.
+   */
+  hasta: string;
 };
 
 /**
@@ -185,5 +191,6 @@ export function productividad(
     pctMargen,
     semaforo: pctMargen >= 40 ? 'verde' : pctMargen >= 20 ? 'azul' : 'rojo',
     cerrado,
+    hasta: hasta ?? hoySantiago(),
   };
 }

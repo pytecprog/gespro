@@ -16,7 +16,7 @@ import { Link } from 'react-router-dom';
 import { consultar } from '../api/cliente';
 import type { EstadoProyecto, Proyecto } from '../api/tipos';
 import { useRecurso } from '../lib/useRecurso';
-import { fecha, pesos } from '../lib/formato';
+import { fecha, pesos, texto } from '../lib/formato';
 import { Encabezado } from '../componentes/Armazon';
 import { Tabla, type Columna } from '../componentes/Tabla';
 import { Barra } from '../componentes/Kpi';
@@ -55,8 +55,8 @@ export default function Proyectos() {
         </Link>
       ),
     },
-    { titulo: 'Cliente', celda: (p) => p.cliente_nombre ?? '—' },
-    { titulo: 'Tipo', celda: (p) => p.tipo ?? '—' },
+    { titulo: 'Cliente', celda: (p) => texto(p.cliente_nombre) },
+    { titulo: 'Tipo', celda: (p) => texto(p.tipo) },
     {
       titulo: 'Estado',
       celda: (p) => <Insignia tono={tonoProyecto(p.estado)}>{p.estado}</Insignia>,

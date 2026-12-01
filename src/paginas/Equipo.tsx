@@ -7,7 +7,7 @@ import { useState } from 'react';
 import { consultar, enviar } from '../api/cliente';
 import type { Trabajador } from '../api/tipos';
 import { useRecurso } from '../lib/useRecurso';
-import { fecha, pesos, rut as formatoRut } from '../lib/formato';
+import { fecha, pesos, rut as formatoRut, texto } from '../lib/formato';
 import { Encabezado } from '../componentes/Armazon';
 import { Tabla, type Columna } from '../componentes/Tabla';
 import { Modal } from '../componentes/Modal';
@@ -43,14 +43,14 @@ export default function Equipo() {
   const columnas: readonly Columna<Trabajador>[] = [
     { titulo: 'Nombre', celda: (t) => <span className="font-medium">{t.nombre}</span> },
     { titulo: 'RUT', celda: (t) => <span className="cifra">{formatoRut(t.rut)}</span> },
-    { titulo: 'Cargo', celda: (t) => t.cargo ?? '—' },
-    { titulo: 'Teléfono', celda: (t) => t.telefono ?? '—' },
+    { titulo: 'Cargo', celda: (t) => texto(t.cargo) },
+    { titulo: 'Teléfono', celda: (t) => texto(t.telefono) },
     { titulo: 'Desde', celda: (t) => fecha(t.fecha_inicio) },
     { titulo: 'Sueldo base', numerica: true, celda: (t) => pesos(t.sueldo_base) },
     {
       titulo: 'Estado',
       celda: (t) => (
-        <Insignia tono={t.estado === 'Activo' ? 'exito' : 'neutro'}>{t.estado ?? '—'}</Insignia>
+        <Insignia tono={t.estado === 'Activo' ? 'exito' : 'neutro'}>{texto(t.estado)}</Insignia>
       ),
     },
     {

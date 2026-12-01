@@ -11,7 +11,7 @@ import { useMemo, useState } from 'react';
 import { consultar, enviar } from '../api/cliente';
 import type { Cliente } from '../api/tipos';
 import { useRecurso } from '../lib/useRecurso';
-import { rut as formatoRut } from '../lib/formato';
+import { rut as formatoRut, texto } from '../lib/formato';
 import { Encabezado } from '../componentes/Armazon';
 import { Tabla, type Columna } from '../componentes/Tabla';
 import { Modal } from '../componentes/Modal';
@@ -85,10 +85,10 @@ export default function Clientes() {
   const columnas: readonly Columna<Cliente>[] = [
     { titulo: 'Nombre', celda: (c) => <span className="font-medium">{c.nombre}</span> },
     { titulo: 'RUT', celda: (c) => <span className="cifra">{formatoRut(c.rut)}</span> },
-    { titulo: 'Tipo', celda: (c) => c.tipo ?? '—' },
-    { titulo: 'Contacto', celda: (c) => c.contacto ?? '—' },
-    { titulo: 'Teléfono', celda: (c) => c.telefono ?? '—' },
-    { titulo: 'Ciudad', celda: (c) => c.ciudad ?? '—' },
+    { titulo: 'Tipo', celda: (c) => texto(c.tipo) },
+    { titulo: 'Contacto', celda: (c) => texto(c.contacto) },
+    { titulo: 'Teléfono', celda: (c) => texto(c.telefono) },
+    { titulo: 'Ciudad', celda: (c) => texto(c.ciudad) },
     {
       titulo: 'Estado',
       celda: (c) => <Insignia tono={tonoEstado(c.estado)}>{c.estado ?? 'Sin estado'}</Insignia>,

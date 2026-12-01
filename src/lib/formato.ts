@@ -55,3 +55,35 @@ export function rut(v: string | null | undefined): string {
   const dv = limpio.slice(-1);
   return `${MILES.format(Number(cuerpo))}-${dv}`;
 }
+
+/**
+ * Monto que conserva hasta dos decimales si los tiene.
+ *
+ * Para la UF, que en Chile se expresa con dos decimales: redondearla a peso
+ * entero la muestra mal. UTM y sueldo minimo son pesos redondos y salen sin
+ * decimales igual.
+ */
+const PESOS_CON_DECIMALES = new Intl.NumberFormat('es-CL', {
+  style: 'currency', currency: 'CLP',
+  minimumFractionDigits: 0, maximumFractionDigits: 2,
+});
+
+export function pesosExactos(v: number | null | undefined): string {
+  if (v === null || v === undefined) return '—';
+  return PESOS_CON_DECIMALES.format(v);
+}
+
+/**
+ * Texto de una celda, con raya cuando no hay nada que mostrar.
+ *
+ * Existe porque la migracion desde MySQL conservo las CADENAS VACIAS en vez
+ * de convertirlas a NULL: los 10 materiales tienen descripcion = '', y lo
+ * mismo pasa en muchas columnas de texto. Con "x ?? '—'" esas celdas salian
+ * en blanco, y en la vista de ficha quedaba la etiqueta sola, que parece un
+ * error de carga.
+ */
+export function texto(v: string | number | null | undefined): string {
+  if (v === null || v === undefined) return '—';
+  const s = String(v).trim();
+  return s === '' ? '—' : s;
+}

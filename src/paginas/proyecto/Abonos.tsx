@@ -14,7 +14,7 @@
 import { useMemo, useState } from 'react';
 import { enviar } from '../../api/cliente';
 import type { Abono, ProyectoDetalle } from '../../api/tipos';
-import { fecha, pesos } from '../../lib/formato';
+import { fecha, pesos, texto } from '../../lib/formato';
 import { hoySantiago } from '../../lib/calculos';
 import { Tabla, type Columna } from '../../componentes/Tabla';
 import { Modal } from '../../componentes/Modal';
@@ -75,17 +75,17 @@ export default function Abonos({ proyecto, onCambio }: { proyecto: ProyectoDetal
   }
 
   const columnas: readonly Columna<Abono>[] = [
-    { titulo: 'N.º', numerica: true, celda: (a) => a.num_cuota ?? '—' },
+    { titulo: 'N.º', numerica: true, celda: (a) => texto(a.num_cuota) },
     { titulo: 'Fecha', celda: (a) => fecha(a.fecha_recep) },
-    { titulo: 'Concepto', celda: (a) => a.concepto ?? a.tipo ?? '—' },
-    { titulo: 'Forma de pago', celda: (a) => a.forma_pago ?? '—' },
-    { titulo: 'Documento', celda: (a) => a.num_documento ?? '—' },
+    { titulo: 'Concepto', celda: (a) => a.concepto ?? texto(a.tipo) },
+    { titulo: 'Forma de pago', celda: (a) => texto(a.forma_pago) },
+    { titulo: 'Documento', celda: (a) => texto(a.num_documento) },
     { titulo: 'Monto', numerica: true, celda: (a) => <strong>{pesos(a.monto_recibido)}</strong> },
     {
       titulo: 'Estado',
       celda: (a) => (
         <Insignia tono={a.estado === 'Pagado' ? 'exito' : a.estado === 'Anulado' ? 'peligro' : 'alerta'}>
-          {a.estado ?? '—'}
+          {texto(a.estado)}
         </Insignia>
       ),
     },

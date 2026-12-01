@@ -13,7 +13,7 @@
 import { useMemo, useState } from 'react';
 import { enviar } from '../../api/cliente';
 import type { Costo, ProyectoDetalle } from '../../api/tipos';
-import { fecha, pesos } from '../../lib/formato';
+import { fecha, pesos, texto } from '../../lib/formato';
 import { hoySantiago } from '../../lib/calculos';
 import { Tabla, type Columna } from '../../componentes/Tabla';
 import { Modal } from '../../componentes/Modal';
@@ -74,9 +74,9 @@ export default function Costos({ proyecto, onCambio }: { proyecto: ProyectoDetal
 
   const columnas: readonly Columna<Costo>[] = [
     { titulo: 'Fecha', celda: (c) => fecha(c.fecha) },
-    { titulo: 'Categoría', celda: (c) => c.categoria ?? '—' },
-    { titulo: 'Descripción', celda: (c) => c.descripcion ?? '—' },
-    { titulo: 'Proveedor', celda: (c) => c.proveedor ?? '—' },
+    { titulo: 'Categoría', celda: (c) => texto(c.categoria) },
+    { titulo: 'Descripción', celda: (c) => texto(c.descripcion) },
+    { titulo: 'Proveedor', celda: (c) => texto(c.proveedor) },
     { titulo: 'Neto', numerica: true, celda: (c) => pesos(c.monto_neto) },
     { titulo: 'IVA', numerica: true, celda: (c) => pesos(c.iva) },
     { titulo: 'Total', numerica: true, celda: (c) => <strong>{pesos(c.monto_total)}</strong> },
@@ -84,7 +84,9 @@ export default function Costos({ proyecto, onCambio }: { proyecto: ProyectoDetal
       titulo: 'Pagado',
       celda: (c) => (
         <Insignia tono={c.pagado === 'Sí' ? 'exito' : 'alerta'}>
-          {c.pagado === 'Sí' ? `Sí · ${fecha(c.fecha_pago)}` : 'No'}
+          {/* Muchos costos migrados estan pagados pero sin fecha_pago;
+              "Sí · —" no aporta nada y ensucia la ficha en telefono. */}
+          {c.pagado === 'Sí' ? (c.fecha_pago ? `Sí · ${fecha(c.fecha_pago)}` : 'Sí') : 'No'}
         </Insignia>
       ),
     },
