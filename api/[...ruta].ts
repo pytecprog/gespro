@@ -253,6 +253,11 @@ const RUTAS: Record<string, Ruta> = {
   'presupuestos.restore':        { fn: 'api_presupuestos_restore', post: true, cuerpo: true, admin: true },
   'presupuestos.trash':          { fn: 'api_presupuestos_trash', admin: true },
 
+  // Resumen del dashboard (migracion 0015). Una sola llamada en vez de las
+  // cuatro colecciones completas que traia la version anterior para
+  // calcular los saldos en el navegador (secciones 8.1 y 17).
+  'dashboard.resumen': { fn: 'api_dashboard_resumen' },
+
   // kpi.php tenia requireAdmin() al inicio del archivo: son cifras de toda
   // la empresa, no de un proyecto.
   'kpi.resumen':      { fn: 'api_kpi_resumen', params: ['anio', 'mes'], admin: true },
