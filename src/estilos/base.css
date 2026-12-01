@@ -561,6 +561,16 @@
     max-block-size: 60vh;
   }
 
+  /* ---------- Miniatura de plano ---------- */
+  .plano-miniatura {
+    display: block;
+    inline-size: 100%;
+    block-size: 9rem;
+    object-fit: cover;
+    border-radius: var(--radius-control);
+    background: var(--color-superficie-alta);
+  }
+
   /* ---------- Barra de avance ---------- */
   .barra {
     block-size: 0.5rem;
