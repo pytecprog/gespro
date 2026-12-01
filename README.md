@@ -49,8 +49,8 @@ La sección 5 de la especificación fija límites que se miden, no se estiman:
 
 | Métrica | Límite | Estado |
 |---|---|---|
-| JS inicial (gzip) | ≤ 150 KB | 88,1 KB |
-| CSS inicial (gzip) | ≤ 20 KB | 4,9 KB |
+| JS inicial (gzip) | ≤ 150 KB | 88,2 KB |
+| CSS inicial (gzip) | ≤ 20 KB | 5,0 KB |
 | Llamadas API antes de pintar | ≤ 2 | 1 (`auth.me`) |
 | Scroll horizontal entre 320 y 1920 px | ninguno | regla dura en `src/estilos/base.css` |
 

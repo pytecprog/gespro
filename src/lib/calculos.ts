@@ -215,3 +215,58 @@ export function avanceMostrado(
   if (estado === 'Completada') return 100;
   return Math.max(0, Math.min(100, avance ?? 0));
 }
+
+export type TotalesPresupuesto = {
+  costo: number;
+  utilidad: number;
+  descuento: number;
+  venta: number;
+};
+
+/**
+ * Totales de un presupuesto.
+ *
+ * La especificacion dice que utilidad y descuento van en porcentaje o
+ * monto, y que total_venta es el precio al cliente con ambos aplicados
+ * (9.14), pero no dice sobre QUE base se calcula cada uno. La formula se
+ * dedujo de los 10 presupuestos reales de la base:
+ *
+ *   id 13: costo 305.000, utilidad 120%  -> venta 671.000 = 305.000 x 2,20
+ *   id  6: costo 135.000, utilidad monto -> venta 425.000 = 135.000 + 290.000
+ *   id  7: costo 2.452.995, utilidad 110%, descuento monto 1.290
+ *          -> 2.452.995 x 2,10 = 5.151.289,5 ; menos 1.290 = 5.149.999,5
+ *          -> redondeado 5.150.000, que es el total_venta guardado
+ *
+ * Es decir: la utilidad se aplica SOBRE EL COSTO y el descuento SOBRE EL
+ * PRECIO DE VENTA ya con utilidad. Los 10 cuadran.
+ */
+export function totalesPresupuesto(
+  costo: number,
+  utilidadTipo: TipoAjuste | null | undefined,
+  utilidadValor: number | null | undefined,
+  descuentoTipo: TipoAjuste | null | undefined,
+  descuentoValor: number | null | undefined,
+): TotalesPresupuesto {
+  const uv = utilidadValor ?? 0;
+  const utilidad = uv <= 0 ? 0
+    : utilidadTipo === 'porcentaje' ? (costo * uv) / 100
+    : utilidadTipo === 'monto' ? uv
+    : 0;
+
+  const base = costo + utilidad;
+
+  const dv = descuentoValor ?? 0;
+  const descuento = dv <= 0 ? 0
+    : descuentoTipo === 'porcentaje' ? (base * dv) / 100
+    : descuentoTipo === 'monto' ? dv
+    : 0;
+
+  return {
+    costo,
+    utilidad: Math.round(utilidad),
+    descuento: Math.round(descuento),
+    // Se redondea el resultado final, no cada sumando, que es como cuadra
+    // el presupuesto 7.
+    venta: Math.max(0, Math.round(base - descuento)),
+  };
+}

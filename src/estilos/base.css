@@ -538,6 +538,19 @@
   /* Muestra de la leyenda. */
   .gantt-muestra { inline-size: 1.5rem; block-size: 0.7rem; }
 
+  /* ---------- Linea del editor de presupuesto ----------
+     auto-fit otra vez: en escritorio las cuatro columnas caben en fila y a
+     360 px se apilan solas, sin media query ni medidas en el markup. */
+  .linea-ppto {
+    display: grid;
+    gap: 0.5rem 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    align-items: end;
+    padding-block: 0.6rem;
+    border-block-start: 1px solid var(--color-borde-suave);
+  }
+  .linea-ppto:first-of-type { border-block-start: none; }
+
   /* ---------- Barra de avance ---------- */
   .barra {
     block-size: 0.5rem;

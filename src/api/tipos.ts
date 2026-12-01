@@ -380,3 +380,71 @@ export type ProyectoDetalle = Proyecto & {
   hitos: Hito[];
   planos: Plano[];
 };
+
+/** Linea de presupuesto (presupuesto_items). */
+export type PresupuestoItem = {
+  id: number;
+  presupuesto_id: number;
+  presupuesto_producto_id: number | null;
+  modificado: Flag | null;
+  cuenta_id: number | null;
+  descripcion: string | null;
+  cantidad: number | null;
+  /** Snapshot de la cantidad unitaria de la plantilla de origen. */
+  cantidad_unitaria: number | null;
+  /** Esta en 0 en TODAS las filas reales. El costo vive en precio_compra. */
+  precio_unit: number | null;
+  precio_compra: number | null;
+  costo_total: number | null;
+  subtotal: number | null;
+  orden: number | null;
+};
+
+/**
+ * Bloque de Producto Estandar dentro de un presupuesto.
+ *
+ * nombre_producto es un SNAPSHOT: editar la plantilla no altera los
+ * presupuestos ya emitidos (seccion 7).
+ */
+export type PresupuestoProducto = {
+  id: number;
+  presupuesto_id: number;
+  plantilla_id: number | null;
+  nombre_producto: string;
+  cantidad: number | null;
+  /** Recalculado por el servidor desde las lineas guardadas, no desde el cliente. */
+  subtotal: number | null;
+  orden: number | null;
+};
+
+/** Lo que devuelve presupuestos.get: cabecera mas lineas y bloques. */
+export type PresupuestoDetalle = Presupuesto & {
+  items: PresupuestoItem[];
+  productos: PresupuestoProducto[];
+};
+
+/** Catalogo de Productos Estandar. */
+export type Plantilla = {
+  id: number;
+  nombre: string;
+  marca: string | null;
+  modelo: string | null;
+  generacion: string | null;
+  categoria: string | null;
+  activo: Flag | null;
+  num_items?: number;
+};
+
+/** BOM de un producto estandar. */
+export type PlantillaItem = {
+  id: number;
+  plantilla_id: number;
+  descripcion: string;
+  cantidad_unitaria: number | null;
+  unidad: string | null;
+  valor_unitario: number | null;
+  cuenta_id: number | null;
+  orden: number | null;
+};
+
+export type PlantillaDetalle = Plantilla & { items: PlantillaItem[] };

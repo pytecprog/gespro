@@ -20,6 +20,8 @@ const ProyectoDetalle = lazy(() => import('./paginas/ProyectoDetalle'));
 const Equipo        = lazy(() => import('./paginas/Equipo'));
 const Materiales    = lazy(() => import('./paginas/Materiales'));
 const Gantt         = lazy(() => import('./paginas/Gantt'));
+const Presupuestos  = lazy(() => import('./paginas/Presupuestos'));
+const PresupuestoEditor = lazy(() => import('./paginas/PresupuestoEditor'));
 const EnConstruccion = lazy(() => import('./paginas/EnConstruccion'));
 
 export default function App() {
@@ -44,11 +46,12 @@ export default function App() {
           <Route path="/equipo" element={<Equipo />} />
           <Route path="/materiales" element={<Materiales />} />
           <Route path="/gantt"      element={<Gantt />} />
+          <Route path="/presupuestos" element={<Presupuestos />} />
+          <Route path="/presupuestos/:id" element={<PresupuestoEditor />} />
 
           {/* Pendientes de las etapas 6 a 13 del orden de construccion.
               Cada una declara que trae, para que la pantalla diga en que
               esta en vez de dar un 404. */}
-          <Route path="/presupuestos" element={<EnConstruccion titulo="Presupuestos" etapa={7} />} />
           <Route path="/costos"      element={<EnConstruccion titulo="Costos" etapa={5} />} />
           <Route path="/cuentas"     element={<EnConstruccion titulo="Cuentas Contables" etapa={4} />} />
           <Route path="/deudas"      element={<EnConstruccion titulo="Pagos pendientes" etapa={9} />} />
