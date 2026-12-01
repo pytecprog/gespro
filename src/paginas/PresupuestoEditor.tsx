@@ -308,6 +308,19 @@ export default function PresupuestoEditor() {
 
   async function aprobar() {
     if (!ppto.datos) return;
+
+    // proyectos.cliente_id es NOT NULL (7.B), y aprobar crea el proyecto con
+    // el cliente del presupuesto. Sin cliente, el INSERT viola la
+    // restriccion y la API responde "Error interno del servidor", que no
+    // dice nada. Comprobado contra la base: el error real es
+    // 23502 null value in column "cliente_id". Se corta aqui con un mensaje
+    // util; la transaccion revierte limpia igualmente, pero el usuario no
+    // tendria forma de saber que le falta.
+    if (!clienteId) {
+      setAviso('Asigna un cliente antes de aprobar: el proyecto que se crea no puede quedarse sin él.');
+      return;
+    }
+
     const texto = [
       `¿Aprobar «${ppto.datos.titulo}»?`,
       '',

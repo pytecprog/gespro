@@ -64,7 +64,7 @@ No son estimaciones: cada cifra se comparó con lo que devuelve Postgres.
 | Valor, descuento y margen | Los 14 proyectos vivos, 5 comprobaciones cada uno, con `neto + IVA = total` exacto |
 | Totales de presupuesto | Los 10 presupuestos reales contra su `total_venta` guardado |
 | Guardado atómico | Presupuesto de prueba con un bloque de 6 líneas más una suelta: el servidor emparejó las 6 con su bloque, dejó la suelta en NULL y recalculó el subtotal del bloque (285.250) desde las líneas guardadas. Archivado después; los 10 reales intactos |
-| Traspaso al aprobar (migración 0014) | La expresión desplegada contra los ítems del presupuesto 19: 7 líneas que suman 306.250, el `total_costo` exacto. Antes salían las 7 en cero |
+| Traspaso al aprobar (migración 0014) | Aprobación completa de un presupuesto de prueba: la lista de compras salió con sus 7 precios reales sumando 306.250, y la pestaña mostró «Presupuestado $306.250» donde antes había $0. Proyecto y presupuesto de prueba archivados después; los datos reales, en sus cifras de partida |
 | Responsive | Las 11 rutas a 320 px y a 1920 px, una por una, sin scroll horizontal |
 
 Antes de esa prueba, `pyg_presupuesto_productos` tenía **cero filas**: el
