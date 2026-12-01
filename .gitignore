@@ -11,6 +11,11 @@ taller41_gesproV3_vf.sql
 *_dump.sql
 *.sql.gz
 
+# --- Ajustes locales de Claude Code ---
+# Hoy lo excluye un gitignore global de esta maquina, pero el repositorio es
+# publico: la regla tiene que viajar con el, no depender del entorno.
+.claude/settings.local.json
+
 # --- Dependencias y build ---
 node_modules/
 dist/
