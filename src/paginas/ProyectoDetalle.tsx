@@ -31,6 +31,8 @@ const Abonos      = lazy(() => import('./proyecto/Abonos'));
 const Adicionales = lazy(() => import('./proyecto/Adicionales'));
 const Hitos       = lazy(() => import('./proyecto/Hitos'));
 const Tareas      = lazy(() => import('./proyecto/Tareas'));
+const Compras     = lazy(() => import('./proyecto/Compras'));
+const Ficha       = lazy(() => import('./proyecto/FichaTecnica'));
 const Pendiente   = lazy(() => import('./proyecto/Pendiente'));
 
 type Pestana = { id: string; texto: string; etapa?: number };
@@ -42,8 +44,8 @@ const PESTANAS: readonly Pestana[] = [
   { id: 'adicionales',    texto: 'Adicionales' },
   { id: 'hitos',          texto: 'Hitos' },
   { id: 'tareas',         texto: 'Tareas' },
-  { id: 'compras',        texto: 'Compras',      etapa: 8 },
-  { id: 'ficha',          texto: 'Ficha técnica', etapa: 8 },
+  { id: 'compras',        texto: 'Compras' },
+  { id: 'ficha',          texto: 'Ficha técnica' },
   { id: 'planos',         texto: 'Planos',       etapa: 8 },
   { id: 'optimizaciones', texto: 'Optimizaciones', etapa: 10 },
 ];
@@ -174,6 +176,8 @@ export default function ProyectoDetalle() {
         {activa === 'adicionales' && <Adicionales proyectoId={datos.id} onCambio={recargar} />}
         {activa === 'hitos' && <Hitos proyecto={datos} onCambio={recargar} />}
         {activa === 'tareas' && <Tareas proyecto={datos} onCambio={recargar} />}
+        {activa === 'compras' && <Compras proyecto={datos} />}
+        {activa === 'ficha' && <Ficha proyecto={datos} />}
         {PESTANAS.find((p) => p.id === activa)?.etapa && (
           <Pendiente
             titulo={PESTANAS.find((p) => p.id === activa)!.texto}

@@ -232,6 +232,8 @@ export type KpisCompras = {
   total_referencia: number;
   /** NULL, no 0, cuando no hay presupuesto de referencia (9.5). */
   variacion_vs_referencia_pct: number | null;
+  /** Cuantos presupuestos distintos se incorporaron como referencia. */
+  presupuestos_incorporados: number;
 };
 
 export type Presupuesto = {
@@ -448,3 +450,28 @@ export type PlantillaItem = {
 };
 
 export type PlantillaDetalle = Plantilla & { items: PlantillaItem[] };
+
+/** Campo de la ficha tecnica: par campo/valor libre. */
+export type FichaCampo = {
+  id: number;
+  familia_id: number;
+  proyecto_id: number;
+  campo: string;
+  valor: string | null;
+  orden: number | null;
+};
+
+/**
+ * Familia de la ficha tecnica con sus campos anidados.
+ *
+ * ficha_tecnica.get devuelve el arbol completo en UNA consulta. La version
+ * PHP hacia una consulta por familia (N+1), y evitarlo es criterio de
+ * aceptacion de la seccion 18.
+ */
+export type FichaFamilia = {
+  id: number;
+  proyecto_id: number;
+  nombre: string;
+  orden: number | null;
+  campos: FichaCampo[];
+};
