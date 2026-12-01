@@ -551,6 +551,16 @@
   }
   .linea-ppto:first-of-type { border-block-start: none; }
 
+  /* ---------- Dibujo del despiece ----------
+     El viewBox lleva las medidas reales del tablero, asi que el SVG escala
+     solo al ancho disponible y no hay ninguna medida fija que desborde. */
+  .tablero-svg {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    max-block-size: 60vh;
+  }
+
   /* ---------- Barra de avance ---------- */
   .barra {
     block-size: 0.5rem;

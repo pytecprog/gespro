@@ -22,6 +22,7 @@ const Materiales    = lazy(() => import('./paginas/Materiales'));
 const Gantt         = lazy(() => import('./paginas/Gantt'));
 const Presupuestos  = lazy(() => import('./paginas/Presupuestos'));
 const Deudas        = lazy(() => import('./paginas/Deudas'));
+const Optimizador   = lazy(() => import('./paginas/Optimizador'));
 const PresupuestoEditor = lazy(() => import('./paginas/PresupuestoEditor'));
 const EnConstruccion = lazy(() => import('./paginas/EnConstruccion'));
 
@@ -49,6 +50,7 @@ export default function App() {
           <Route path="/gantt"      element={<Gantt />} />
           <Route path="/presupuestos" element={<Presupuestos />} />
           <Route path="/deudas"     element={<Deudas />} />
+          <Route path="/optimizador" element={<Optimizador />} />
           <Route path="/presupuestos/:id" element={<PresupuestoEditor />} />
 
           {/* Pendientes de las etapas 6 a 13 del orden de construccion.
@@ -58,7 +60,6 @@ export default function App() {
           <Route path="/cuentas"     element={<EnConstruccion titulo="Cuentas Contables" etapa={4} />} />
           <Route path="/informes"    element={<EnConstruccion titulo="Informes" etapa={11} />} />
           <Route path="/kpis"        element={<EnConstruccion titulo="KPIs Financieros" etapa={11} />} />
-          <Route path="/optimizador" element={<EnConstruccion titulo="Optimizador de corte" etapa={10} />} />
           <Route path="/plantillas"  element={<EnConstruccion titulo="Productos estándar" etapa={7} />} />
           <Route path="/referencias" element={<EnConstruccion titulo="Referencias" etapa={4} />} />
           <Route path="/usuarios"    element={<EnConstruccion titulo="Usuarios" etapa={4} />} />
