@@ -8,10 +8,17 @@
  * hay forma de listarlas ni recuperarlas. Se dice abajo en la pantalla en
  * vez de dejar creer que la papelera lo cubre todo.
  *
- * El borrado definitivo puede fallar por clave foranea: borrar un proyecto
- * esta BLOQUEADO si tiene abonos, costos, hitos, planos, valor o
- * presupuesto (7.B). No es un bug, protege el historial financiero, y el
- * mensaje del servidor se muestra tal cual.
+ * CUIDADO con el borrado definitivo de un PROYECTO. La seccion 7.B dice
+ * que las claves foraneas son RESTRICT para proteger el historial
+ * financiero, pero api_proyectos_delete las esquiva: borra a mano tareas,
+ * planos, hitos, ABONOS, COSTOS, adicionales, valor, optimizaciones, ficha
+ * y compras, y solo despues borra el proyecto. Los presupuestos son la
+ * unica excepcion: se desvinculan (proyecto_id = NULL), no se borran.
+ *
+ * Es decir, no se bloquea: se lleva por delante los cobros y los gastos
+ * del proyecto. Comprobado borrando uno de prueba. Por eso el aviso
+ * enumera lo que va a desaparecer en vez de prometer una proteccion que
+ * la funcion no aplica.
  */
 import { useState } from 'react';
 import { consultar, enviar } from '../api/cliente';
@@ -55,10 +62,15 @@ function GrupoPapelera({ tipo }: { tipo: Tipo }) {
 
   async function eliminar(f: Fila) {
     const nombre = String(f[tipo.campo] ?? `#${f.id}`);
+    // Borrar un proyecto NO se bloquea: api_proyectos_delete arrastra sus
+    // abonos y costos. El aviso tiene que decirlo con esas palabras.
+    const extra = tipo.recurso === 'proyectos'
+      ? '\n\nSe borrarán también sus abonos, costos, tareas, hitos, planos, '
+        + 'adicionales, compras y ficha técnica. Los presupuestos no se '
+        + 'borran: solo quedan desvinculados.'
+      : '';
     if (!confirm(
-      `¿Eliminar definitivamente «${nombre}»?\n\n` +
-      'Esto NO se puede deshacer. Si tiene registros asociados, el servidor ' +
-      'lo bloqueará para proteger el historial.',
+      `¿Eliminar definitivamente «${nombre}»?\n\nEsto NO se puede deshacer.${extra}`,
     )) return;
     setOcupado(f.id);
     try { await enviar(tipo.recurso, 'delete', { id: f.id }); recargar(); }
@@ -116,7 +128,8 @@ export default function Papelera() {
 
       <p className="mb-4 text-sm text-[var(--color-texto-suave)]">
         Lo archivado sigue existiendo y se puede recuperar. Eliminar es
-        definitivo.
+        definitivo: en un proyecto se lleva además sus abonos, costos y
+        demás registros asociados.
       </p>
 
       {TIPOS.map((t) => <GrupoPapelera key={t.recurso} tipo={t} />)}
