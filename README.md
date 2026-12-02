@@ -71,6 +71,21 @@ No son estimaciones: cada cifra se comparó con lo que devuelve Postgres.
 Antes de esa prueba, `pyg_presupuesto_productos` tenía **cero filas**: el
 camino de bloques nunca se había ejercitado con datos reales.
 
+## Despliegue
+
+El sitio vive en [gespro-xi.vercel.app](https://gespro-xi.vercel.app) y se
+construye desde este repositorio con `npm run build`: assets estáticos a
+`dist/` más una única función en `api/[...ruta].ts`.
+
+Las variables de entorno (`SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`,
+`JWT_SECRET`) viven solo en el proyecto de Vercel. Nunca en el repositorio
+ni en el bundle del cliente.
+
+La APK no se recompila al cambiar la interfaz: apunta a `server.url`, así
+que se despliega una vez y todos los teléfonos quedan al día. Se descarga
+desde `/GestProyectos.apk`, servida con el Content-Type de paquete Android
+para que el teléfono ofrezca instalarla.
+
 ## Estructura
 
 ```
